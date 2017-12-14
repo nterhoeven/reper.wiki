@@ -17,6 +17,8 @@ reper has a few dependencies listed below. Most of them are common bioinformatic
 probably already installed on your system. If you do not want to deal with the setup of the dependencies,
 you can use Docker or Singularity.
 
+Requirements for running reper:
+
 | Tool | version | license | citation |
 | --- | --- | --- | --- |
 | Jellyfish  | 2.2.6 | GPl-3.0 | [1] |
@@ -26,4 +28,12 @@ you can use Docker or Singularity.
 | samtools | 1.4.1 | MIT | [6] |
 | blast+ | 2.2.28 | Public Domain | [7], [8] |
 | kmer-filter| 0.03 | MIT | |
+| perl | | |
 
+Additional dependencies used in the tutorial:
+
+| Tool | version | license | citation |
+| --- | --- | --- | --- |
+| fastq-dump | | |
+| R | | |
+| ggplot | | |
