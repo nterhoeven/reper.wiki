@@ -16,10 +16,15 @@ The easiest way to do this is using `fastq-dump` from the `sratools` package:
 ```
 fastq-dump --defline-seq '@$sn[_$rn]/$ri' --split-files SRR952972
 ```
-With the settings specified in the config file, the analysis requires ### threads and ### memory and runs about ### hours.
+The next step is the configuration of the reference databases used for the classification of the detected repeats. For our data set we can use REdat and refseq. reper comes with scripts to automatically download and configure these databases:
+```
+docker run --rm ##### configure-refseq
+docker run --rm ##### configure-REdat
+```
+
 
 ## start reper
-With everything set up we can now start reper:
+Everything is set up nowand we can start reper. With the settings specified in the config file, the analysis requires ### threads and ### memory and runs about ### hours.
 ```
 docker run --rm ##### kmerCount
 ```
