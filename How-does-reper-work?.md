@@ -1,1 +1,36 @@
 # How does reper work?
+
+The reper pipeline searches for repeats in NGS datasets. This is done in seven steps which are explained below.
+
+## counting kmers
+This is the first step of reper. Here we use the jellyfish software to count 31-mers across the whole input data set. The resulting jellyfish hash is stored in `reads.jf`
+
+## filter the reads
+Using the [kmer-filter-script](https://github.com/thackl/kmer-scripts/blob/master/bin/kmer-filter), the reads are now filtered according to these criteria: 
+- at least 50 % of the read must consist of kmers with counts above 5 times the genomic coverage
+- a read pair is kept only if both reads match the filter
+The filtered read pairs are stored in `reads.filtered_1.fq` and `reads.filtered_2.fq`.
+
+## repeat assembly
+In this step the filtered reads are assembled using the transcriptome assembler Trinity. In contrast to a genome assembler, Trinity results in different possible variants of a sequence (different Isoforms of a Unigene). This fits well to the  behavior of repeats, which are also present in multiple variants. However, the resulting sequences (`Trinity.fasta`) are not the "correct" set of repeats in the genome. They rather show a set of possible variants that may be present in the genome.
+
+## clustering
+Since the relationship between sequences determined by Trinity (isoforms and unigenes) does not fit perfectly to repeats, we cluster the sequences additionally using cd-hit-est. The clustering parameters are chosen as follows:
+- The alignment of two sequences must cover at least 90 % of the shorter sequence
+- The alignment must have an identity of at least 80 %
+
+For each cluster, the longest sequence is chosen as representative. They are stored in the file `Trinity.fasta.exemplars`.
+
+## classification
+The exemplar sequences are then classified by aligning them to a reference database. This is done using blast. The resulting alignments are analyzed and the class is chosen in the following way:
+- all alignments of an exemplar are categorized in three confidence groups: high (e-value <= 1e-3), medium (e-value <=1) and low.
+- the confidence groups are analysed from high to low until a decision is reached.
+- If there are sequences in the high confidence group, a majority vote decides the class
+- If there are no sequences in the high confidence group, a majority vote in the medium group decides the class. There must be at least three alignments voting for the same class here. Otherwise the class is "Unknown".
+- If there are also no alignments in the medium confidence group, the same as above is done for the low confidence group, except that there are five agreed votes necessary.
+
+The results are store in the file `Trinity.fasta.exemplars.classified`
+
+## quantification
+
+## build landscape
