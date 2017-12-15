@@ -32,5 +32,22 @@ The exemplar sequences are then classified by aligning them to a reference datab
 The results are store in the file `Trinity.fasta.exemplars.classified`
 
 ## quantification
+The next step is the quantification of the repeats. This is achieved by mapping the original reads to the assembled repeat regions. This is done using bowtie2 and samtools. The mapping results are then used to build the repeat landscape in the next step.
 
 ## build landscape
+This is the last step of the reper pipeline. It combines the results of the previous steps to create an overview of the repeat landscape. This includes various information about the detected repeats like the assigned class and the amount of bases it consists of in the genome. 
+
+The output is split into three levels of detail (sequence, cluster and class). Each is stored in a tab-separated file that look like this:
+
+repeat-landscape_by-class.tab
+```
+
+```
+repeat-landscape_by-cluster.tab
+```
+
+```
+repeat-landscape_by-sequence.tab
+```
+
+```
