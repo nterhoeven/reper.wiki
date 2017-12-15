@@ -28,6 +28,7 @@ Requirements for running reper:
 | samtools | 1.4.1 | MIT | [6] |
 | blast+ | 2.2.28 | Public Domain | [7], [8] |
 | kmer-filter| 0.03 | MIT | |
+| perl5lib-sam | | | |
 | perl | | |
 
 Additional dependencies used in the tutorial:
