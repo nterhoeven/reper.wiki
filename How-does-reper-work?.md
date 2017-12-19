@@ -39,15 +39,31 @@ This is the last step of the reper pipeline. It combines the results of the prev
 
 The output is split into three levels of detail (sequence, cluster and class). Each is stored in a tab-separated file that look like this:
 
-repeat-landscape_by-class.tab
+repeat-landscape_by-class.tab: class name, read count, number of bp, number of sequences, genomic part in Mbp
 ```
+class	count	numBp	numSeqs	genomPart[Mbp]
+Retroelement	4090	5358	8	0.07
+LINE	2259	1744	3	0.04
+DNA	423424	189228	236	7.06
 
 ```
-repeat-landscape_by-cluster.tab
+repeat-landscape_by-cluster.tab: cluster ID, read count, cluster size in bp, cluster size in num sequences, genomic part in Mbp, assigned class
 ```
+clstrID	count	size[bp]	size[numSeqs]	genomPart[Mbp]	class
+1989	308	339	1	0.01	Unknown
+138	2775	4835	2	0.05	DNA/En-Spm
+2493	1724	494	2	0.03	LTR/Gypsy
+3041	671	239	1	0.01	LTR/Gypsy
+396	5000	4266	10	0.08	LTR
 
 ```
-repeat-landscape_by-sequence.tab
+repeat-landscape_by-sequence.tab: sequence ID, read count, sequence length in bp, genomic Part in Kbp, ID of assigned cluster, assigned class
 ```
+seqID	count	length[bp]	genomPart[Kbp]	clstrID	class
+TRINITY_DN1739_c0_g5_i1	308	339	5.13	1989	Unknown
+TRINITY_DN1739_c0_g3_i1	1679	2625	27.98	138	DNA/En-Spm
+TRINITY_DN1739_c0_g3_i2	1096	2210	18.27	138	DNA/En-Spm
+TRINITY_DN1478_c2_g2_i1	922	215	15.37	2493	LTR/Gypsy
+TRINITY_DN1478_c2_g1_i3	802	279	13.37	2493	LTR/Gypsy
 
 ```
