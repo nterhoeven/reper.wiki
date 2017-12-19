@@ -52,8 +52,18 @@ The seqID should contain a unique ID, the class the class assigned to this seque
 and the source can be a species name or similar
 
 
-Since repbase is a very popular database, reper contains a command to convert an already present download into a reper-readable format. ##### TODO ###### explain the usage of this script.
-
+Since repbase is a very popular database, reper contains a command to convert an already present download into a reper-readable format. Please follow these instructions to configure repbase:
+- You need a copy of the fasta-formatted version of repbase
+- create a list of file names (one per line) of species you want to include as reference
+- run the following command: 
+```
+reper configure-repbase files.list /path/to/repbase/directory
+```
+This will create a library and blastdb `files.list.fa`
+- edit the following line in `reper.conf`
+```
+classificationDB="$dbDir/repbase/files.list.fa
+```
 
 
 ### pipeline commands
