@@ -6,7 +6,7 @@ reper help
 ```
 Using docker, the recommendend way to run reper is
 ```
-docker run --rm -v $(pwd):/data ### help
+docker run --rm -v $(pwd):/data ####### help
 ```
 With singularity you should use
 ```
