@@ -8,7 +8,7 @@ Using docker, the recommendend way to run reper is
 ```
 docker run --rm -v $(pwd):/data ### help
 ```
-With singularity sou should use
+With singularity you should use
 ```
 singularity exec --writable ### help
 ```
@@ -18,7 +18,7 @@ The config file is called `reper.conf` and must be readable in the directory fro
 
 - run-specific data
   + sequencing library names
-  + seqencing depth 
+  + sequencing depth 
   + average read length
   + output directory
   + CPU and Memory limits
