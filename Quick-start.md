@@ -28,14 +28,14 @@ MAXMEMORY='20G'       # the maximum memory allowed
 ```
 2) prepare the databases (since we are working on a plant data set here, we can use the defaults)
 ```
-docker run --rm ### configure-refseq
-docker run --rm ### configure-REdat
+docker run --rm nterhoeven/reper configure-refseq
+docker run --rm nterhoeven/reper configure-REdat
 ```
 
 ## run reper
 Now it is time to start the reper pipeline:
 ```
-docker run --rm -v ####### kmerCount
+docker run --rm -v nterhoeven/reper kmerCount
 ```
 
 ## results
