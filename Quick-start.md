@@ -5,14 +5,14 @@ This is the tl,dr page. It shows you how to use reper with a plant data set via 
 ## Installation
 1) download reper
 ```
-git clone #####
+git clone https://github.com/nterhoeven/reper.git
 ```
 2) get the docker container
 ```
 cd reper
 docker build .
 # or 
-docker pull #####
+docker pull nterhoeven/reper
 ```
 ## prepare the run
 
