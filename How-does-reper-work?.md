@@ -67,3 +67,7 @@ TRINITY_DN1478_c2_g2_i1	922	215	15.37	2493	LTR/Gypsy
 TRINITY_DN1478_c2_g1_i3	802	279	13.37	2493	LTR/Gypsy
 
 ```
+
+## downstream analysis
+The three landscape files can now be used for a variety of downstream analyses. For example comparisons of class distribution across different species, searching for expanded classes/clusters, etc.
+To get a quick graphical overview, you can use the R script `plot-landscape.R` (requires ggplot2) in the `scripts/` subdirectory.
