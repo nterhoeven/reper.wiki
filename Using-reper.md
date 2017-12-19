@@ -6,7 +6,11 @@ reper help
 ```
 Using docker, the recommendend way to run reper is
 ```
-docker run --rm -v $(pwd):/data ####### help
+# simple command like help
+docker run --rm  nterhoeven/reper help
+
+#command using data: mount the current working directory as /data and us it as working directory for reper
+docker run --rm -v $(pwd):/data -w /data nterhoeven/reper:develop configure-refseq
 ```
 With singularity you should use
 ```
