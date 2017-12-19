@@ -5,7 +5,7 @@ The preferred ways are Docker and Singularity since all dependencies are automat
 ## Docker
 In order to run reper, you need a config file. An example is included in the github repository.
 ```
-git clone #####
+git clone https://github.com/nterhoeven/reper.git
 ```
 Then you can either build a Docker container yourself
 ```
@@ -13,7 +13,7 @@ docker build .
 ```
 or download the existing container from Dockerhub
 ```
-docker pull ######
+docker pull nterhoeven/reper
 ```
 
  
@@ -22,22 +22,18 @@ docker pull ######
 ## Singularity
 In order to run reper, you need a config file. An example is included in the github repository.
 ```
-git clone #####
+git clone https://github.com/nterhoeven/reper.git
 ```
-You can now build the container yourself
+You can now download the container from Dockerhub
 ```
-singularity build #####
-```
-or download it from shub
-```
-singularity pull ######
+singularity pull docker://nterhoeven/reper
 ```
 
 
 ## manual installation
 First you should make sure to have all [dependencies](https://github.com/nterhoeven/reper/wiki/System-requirements#dependencies) installed. Then you can clone the github repository
 ```
-git clone ####
+git clone https://github.com/nterhoeven/reper.git
 ```
 As second step, you have to tell reper where the dependencies can be found. Therefore
 you have to edit the second section of the `reper.conf` file.
