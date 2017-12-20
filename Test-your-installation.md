@@ -2,11 +2,20 @@
 
 After you [installed](https://github.com/nterhoeven/reper/wiki/Installation) reper, you can test the functionality using the provided testdata:
 
+## preparation
 - `cd` to the reper directory
 - `cd` to the `test/` subdirectory
-- unzip the testdata: `gunzip testdata.gz`
-- create reference databases: `docker run --rm nterhoeven/reper configure-refseq` and `docker run --rm nterhoeven/reper configure-REdat`
+- extract the testdata: `tar xzf testdata.tar.gz`
+
+The two fastq files used here are randomly sampled subsets from the *Beta vulgaris* dataset used in the [tutorial](https://github.com/nterhoeven/reper/wiki/Tutorial).
+
+## test database configuration
+
+- run `docker run --rm nterhoeven/reper configure-refseq` and `docker run --rm nterhoeven/reper configure-REdat`
+- Now you should have a `databases/` directory with two subdirectories and sequences with blast-db files
+
+## test the reper pipeline 
+- Note: Since Trinity requires a lot of resources, the default limits are 6 CPU threads and 14G memory
 - start reper: `docker run --rm -v $(pwd):/data nterhoeven/reper kmerCount`.
-- grab a coffee. The pipeline will now run for about #### minutes (you can speed this up by increasing the CPU and memory limits in `reper.conf`). 
 - At the end, you should get three landscape files (`repeat-landscape_by-*`).
 - Check `reper.log` for errors, if you did not get the three result files
