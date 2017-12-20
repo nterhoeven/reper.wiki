@@ -35,7 +35,7 @@ docker run --rm nterhoeven/reper configure-REdat
 ## run reper
 Now it is time to start the reper pipeline:
 ```
-docker run --rm -v nterhoeven/reper kmerCount
+docker run --rm -v $(pwd):/data nterhoeven/reper kmerCount
 ```
 
 ## results
