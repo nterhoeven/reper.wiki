@@ -9,6 +9,7 @@ In this wiki you will find information about the following topics:
   + Docker
   + Singularity
   + manual installation
+- [Test your installation](https://github.com/nterhoeven/reper/wiki/Test-your-installation)
 - [Using reper](https://github.com/nterhoeven/reper/wiki/Using-reper)
   + The config file
   + reper commands
