@@ -15,7 +15,7 @@ The two fastq files used here are randomly sampled subsets from the *Beta vulgar
 - Now you should have a `databases/` directory with two subdirectories and sequences with blast-db files
 
 ## test the reper pipeline 
-- Note: Since Trinity requires a lot of resources, the default limits are 6 CPU threads and 14G memory
+- Note: Since Trinity requires a lot of resources, the default limits are 2 CPU threads and 12G memory
 - start reper: `docker run --rm -v $(pwd):/data nterhoeven/reper kmerCount`.
 - At the end, you should get three landscape files (`repeat-landscape_by-*`).
 - Check `reper.log` for errors, if you did not get the three result files
