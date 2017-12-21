@@ -8,8 +8,8 @@ In order to run reper, you need a config file. An example is included in the git
 git clone https://github.com/nterhoeven/reper.git
 ```
 Then you can either build a Docker container yourself
-cd reper
 ```
+cd reper
 docker build .
 ```
 or download the existing container from Dockerhub
@@ -19,7 +19,7 @@ docker pull nterhoeven/reper
 
  
 ## Singularity
-In order to run reper, you need a config file. An example is included in the github repository.
+First, clone in the github repository.
 ```
 git clone https://github.com/nterhoeven/reper.git
 ```
