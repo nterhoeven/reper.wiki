@@ -20,13 +20,13 @@ fastq-dump --defline-seq '@$sn[_$rn]/$ri' --split-files SRR952972
 ```
 The next step is the configuration of the reference databases used for the classification of the detected repeats. For our data set we can use REdat and refseq. reper comes with scripts to automatically download and configure these databases (`02_prepare-databases.sh`):
 ```
-docker run --rm nterhoeven/reper configure-refseq
-docker run --rm nterhoeven/reper configure-REdat
+docker run --rm -v $(pwd):/data nterhoeven/reper configure-refseq
+docker run --rm -v $(pwd):/data nterhoeven/reper configure-REdat
 ```
 
 
 ## start reper
-Everything is set up now and we can start reper. With the settings specified in the config file, the analysis requires 24 threads and 100G memory and runs about ### hours (`03_run-reper.sh`).
+Everything is set up now and we can start reper. With the settings specified in the config file, the analysis requires 24 threads and 100G memory and runs about 5-6 hours (`03_run-reper.sh`).
 ```
 docker run --rm -v $(pwd):/data nterhoeven/reper kmerCount
 ```
