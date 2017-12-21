@@ -26,7 +26,7 @@ git clone https://github.com/nterhoeven/reper.git
 You can now build the Singularity container with
 ```
 cd reper
-sudo singularity build reper-singularity.img Singularity
+sudo singularity build --writable reper-singularity.img Singularity
 ```
 
 
