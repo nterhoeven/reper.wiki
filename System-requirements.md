@@ -10,7 +10,7 @@ The intended use-case of reper is the analysis of large and complex
 (plant) genomes. Since these data sets are quite large, we recommend 
 to use an HPC environment or other high CPU and high memory computers.
 As orientation: The *Beta vulgaris* data set used in the [Tutorial](https://github.com/nterhoeven/reper/wiki/Tutorial) consists of 23 million
-read pairs (a 6x coverage). The whole pipeline runs about ### hours with ### Threads and ### memory.
+read pairs (a 6x coverage). The whole pipeline runs about 5-6 hours with 24 Threads and 100G memory.
 
 ## dependencies
 reper has a few dependencies listed below. Most of them are common bioinformatics tools and 
