@@ -11,7 +11,7 @@ The two fastq files used here are randomly sampled subsets from the *Beta vulgar
 
 ## test database configuration
 
-- run `docker run --rm nterhoeven/reper configure-refseq` and `docker run --rm nterhoeven/reper configure-REdat`
+- run `docker run --rm -v $(pwd):/data nterhoeven/reper configure-refseq` and `docker run --rm -v $(pwd):/data nterhoeven/reper configure-REdat`
 - Now you should have a `databases/` directory with two subdirectories and sequences with blast-db files
 
 ## test the reper pipeline 
