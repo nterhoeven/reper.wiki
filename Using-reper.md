@@ -6,11 +6,8 @@ reper help
 ```
 Using docker, the recommendend way to run reper is
 ```
-# simple command like help
-docker run --rm  nterhoeven/reper help
-
-#command using data: mount the current working directory as /data and us it as working directory for reper
-docker run --rm -v $(pwd):/data nterhoeven/reper:develop configure-refseq
+#mount the current working directory as /data - it will be used as working directory inside docker
+docker run --rm -v $(pwd):/data nterhoeven/reper:develop help
 ```
 With singularity you should use
 ```
@@ -41,7 +38,7 @@ the third section, as it contains settings used internally in reper.
 reper consists of several commands. Which are explained in this section.
 
 ### configuration commands
-These commands are used for the configuration of the reference database. 
+These commands are used for the configuration of the reference database. You probably want to use the same database for multiple reper runs. In that case, you can run the configuration commands once and set the path to the database directories in the config file (make sure the data is accessible when using docker or singularity).
 - configure-REdat
 - configure-refseq
 - configure-repbase
