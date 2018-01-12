@@ -14,6 +14,10 @@ docker build .
 # or 
 docker pull nterhoeven/reper
 ```
+3) create an alias for reper
+```
+alias reper="docker run --user=$(id -u):$(id -g) -it --rm -v $(pwd):/data nterhoeven/reper"
+```
 ## prepare the run
 
 1) edit `reper.conf` to include the following info:
@@ -28,14 +32,14 @@ MAXMEMORY='20G'       # the maximum memory allowed
 ```
 2) prepare the databases (since we are working on a plant data set here, we can use the defaults)
 ```
-docker run --rm nterhoeven/reper configure-refseq
-docker run --rm nterhoeven/reper configure-REdat
+reper configure-refseq
+reper configure-REdat
 ```
 
 ## run reper
 Now it is time to start the reper pipeline:
 ```
-docker run --rm -v $(pwd):/data nterhoeven/reper kmerCount
+reper kmerCount
 ```
 
 ## results
