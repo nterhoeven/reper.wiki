@@ -16,6 +16,14 @@ or build a Docker container yourself
 cd reper
 docker build .
 ```
+It is helpful to create an alias for the reper docker command:
+```
+alias reper="docker run --user=$(id -u):$(id -g) -it --rm -v $(pwd):/data nterhoeven/reper"
+```
+reper can then be run with
+```
+reper <command>
+```
 
 ## Singularity
 First, clone in the github repository.
@@ -31,7 +39,14 @@ or you can use the pre-build docker container with singularity
 ```
 singularity pull docker://nterhoeven/reper
 ```
-
+It is helpful to create an alias for the reper singularity command
+```
+alias reper="singularity exec <path/to/the/.img/file> reper"
+```
+reper can then be run with
+```
+reper <command>
+```
 ## manual installation
 First you should make sure to have all [dependencies](https://github.com/nterhoeven/reper/wiki/System-requirements#dependencies) installed. Then you can clone the github repository
 ```
