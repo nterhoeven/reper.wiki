@@ -7,17 +7,16 @@ In order to run reper, you need a config file. An example is included in the git
 ```
 git clone https://github.com/nterhoeven/reper.git
 ```
-Then you can either build a Docker container yourself
+Then you can either download the existing container from Dockerhub
+```
+docker pull nterhoeven/reper
+```
+or build a Docker container yourself
 ```
 cd reper
 docker build .
 ```
-or download the existing container from Dockerhub
-```
-docker pull nterhoeven/reper
-```
 
- 
 ## Singularity
 First, clone in the github repository.
 ```
@@ -28,7 +27,10 @@ You can now build the Singularity container with
 cd reper
 sudo singularity build --writable reper-singularity.img Singularity
 ```
-
+or you can use the pre-build docker container with singularity
+```
+singularity pull docker://nterhoeven/reper
+```
 
 ## manual installation
 First you should make sure to have all [dependencies](https://github.com/nterhoeven/reper/wiki/System-requirements#dependencies) installed. Then you can clone the github repository
@@ -36,4 +38,7 @@ First you should make sure to have all [dependencies](https://github.com/nterhoe
 git clone https://github.com/nterhoeven/reper.git
 ```
 As second step, you have to tell reper where the dependencies can be found. Therefore
-you have to edit the second section of the `reper.conf` file.
+you have to edit the second section of the `reper.conf` file. You can do this manually or (if everything is accessible via `$PATH`) use the `update_exe_path.sh` script:
+```
+./update_exe_path.sh reper.conf
+```
