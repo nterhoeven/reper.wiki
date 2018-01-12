@@ -6,12 +6,16 @@ reper help
 ```
 Using docker, the recommendend way to run reper is
 ```
-#mount the current working directory as /data - it will be used as working directory inside docker
-docker run --rm -v $(pwd):/data nterhoeven/reper:develop help
+#set the current user and mount the current working directory as /data - it will be used as working directory inside docker and files will be created with the right permissions
+docker run --user=$(id -u):$(id -g) -it --rm -v $(pwd):/data nterhoeven/reper help
+```
+You can create an alias for the docker command and then call reper as `reper <command>`
+```
+alias reper="docker run --user=$(id -u):$(id -g) -it --rm -v $(pwd):/data nterhoeven/reper"
 ```
 With singularity you should use
 ```
-singularity exec --writable reper-singularity.img help
+singularity exec reper-singularity.img help
 ```
 
 ## The reper config file
